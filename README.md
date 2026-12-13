@@ -11,7 +11,7 @@
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
   <a href="#documentation">Docs</a> ·
-  <a href="docs/02-architecture.md">Architecture</a>
+  <a href="https://querylens-site.pages.dev/concepts/architecture/">Architecture</a>
 </p>
 
 ---
@@ -52,22 +52,21 @@ pnpm dev                                  # server + Tailwind watcher
 ```
 
 `pnpm typecheck` checks types; `pnpm build` and `pnpm start` run the production
-build. See [`docs/03-setup.md`](docs/03-setup.md) for every setting.
+build. See the
+[configuration reference](https://querylens-site.pages.dev/reference/configuration/)
+for every setting.
 
 ## Documentation
 
-| Guide                                                  | Covers                                                                 |
-| ------------------------------------------------------ | ---------------------------------------------------------------------- |
-| [`docs/01-overview.md`](docs/01-overview.md)           | Purpose, scope, capabilities and technology                            |
-| [`docs/02-architecture.md`](docs/02-architecture.md)   | System structure, request pipeline, collection cycle and module layout |
-| [`docs/03-setup.md`](docs/03-setup.md)                 | Requirements, configuration reference and quick start                  |
-| [`docs/04-data-model.md`](docs/04-data-model.md)       | Metadata schema, storage approach and migrations                       |
-| [`docs/05-collector.md`](docs/05-collector.md)         | How statistics are collected on a schedule                             |
-| [`docs/06-api.md`](docs/06-api.md)                     | Endpoint reference with request and response schemas                   |
-| [`docs/07-web.md`](docs/07-web.md)                     | Pages, layouts and client-side behaviour                               |
-| [`docs/08-auth-security.md`](docs/08-auth-security.md) | Authentication, credential protection and security practices           |
-| [`docs/09-health-errors.md`](docs/09-health-errors.md) | Platform health page and error pages                                   |
-| [`docs/10-dev-guide.md`](docs/10-dev-guide.md)         | Project structure, migrations, deployment and limitations              |
+The full documentation lives at
+**[querylens-site.pages.dev](https://querylens-site.pages.dev)**.
+
+| Section                                                                           | Covers                                                                                            |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| [Getting started](https://querylens-site.pages.dev/getting-started/introduction/) | Docker quick start, local development, first run and monitored database access                    |
+| [How it works](https://querylens-site.pages.dev/concepts/architecture/)           | Architecture, request pipeline, collection cycle, storage, sessions, health and the web interface |
+| [Guides](https://querylens-site.pages.dev/guides/register-a-database/)            | Everyday tasks, extending QueryLens, migrations and deployment                                    |
+| [Reference](https://querylens-site.pages.dev/reference/configuration/)            | Configuration, HTTP API, data model, collected views, error pages, security and design system     |
 
 ## Built with
 
