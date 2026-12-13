@@ -6,7 +6,7 @@ export interface CardProps {
   title?: Child;
   /** Optional action (ghost button or status badge) on the right of the header. */
   action?: Child;
-  /** 2px left accent bar for degraded / critical cards (§4.5). */
+  /** 2px left accent bar for degraded / critical cards. */
   accent?: "warning" | "danger";
   /** false for cards that wrap a table: no internal padding, header gets its own padding + divider. */
   padded?: boolean;

@@ -3,7 +3,7 @@
 export interface CollectedView {
   /** Stored as snapshots.view_name and shown as the segment label. */
   name: string;
-  /** What the view reports (docs §5.3). */
+  /** What the view reports. */
   description: string;
   sql: string;
   /** Returns true when the view can be read on this database; otherwise it is omitted. */

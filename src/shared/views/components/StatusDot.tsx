@@ -13,7 +13,7 @@ export interface StatusDotProps {
   variant: StatusVariant;
   /** Text next to the dot. Omit only when an adjacent label already names the status. */
   label?: string;
-  /** Pulsing dot — reserved for /health (§2.5). */
+  /** Pulsing dot — reserved for /health. */
   pulse?: boolean;
   class?: string;
 }

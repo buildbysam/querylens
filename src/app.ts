@@ -72,7 +72,7 @@ export function createApp() {
   app.get("/", (c) => c.redirect("/app/databases"));
   app.route("/", auth);
 
-  // everything below requires a session (docs §8.1)
+  // everything below requires a session
   app.use(authMiddleware);
   app.route("/", pages);
   app.route("/api/databases", databasesApi);

@@ -12,9 +12,9 @@ const variants: Record<StatusVariant, string> = {
 
 export interface StatusBadgeProps {
   variant: StatusVariant;
-  /** Always rendered — status is never conveyed by colour alone (§4.4). */
+  /** Always rendered — status is never conveyed by colour alone. */
   label: string;
-  /** Adds role="status" + aria-live="polite" for regions that update in place (§7). */
+  /** Adds role="status" + aria-live="polite" for regions that update in place. */
   live?: boolean;
   /** Hide the dot (e.g. service tags in the /health events table). */
   dot?: boolean;

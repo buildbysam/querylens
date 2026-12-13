@@ -146,7 +146,7 @@ export function createScheduler({ intervalMs, collect }: SchedulerOptions) {
       state.startedAt ??= new Date();
       logger.log("Scheduler resumed", "collector");
       recordEvent({ service: "scheduler", event: "Scheduler resumed", severity: "info" });
-      // collection resumes on the next scheduled tick, not immediately (§5.4 confirmation copy)
+      // collection resumes on the next scheduled tick, not immediately
       schedule(new Date(Date.now() + intervalMs));
       return true;
     },

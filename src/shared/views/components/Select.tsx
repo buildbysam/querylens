@@ -138,7 +138,7 @@ export interface SelectProps extends Omit<DropdownProps, "triggerClass" | "trigg
   class?: string;
 }
 
-/** §4.3 Select — closed state matches Input. */
+/** Select — closed state matches Input. */
 export function Select({ placeholder = "Select…", class: className, ...props }: SelectProps) {
   const current = props.options.find((o) => o.value === props.selected);
   return (

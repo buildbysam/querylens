@@ -123,7 +123,7 @@ export async function collectDatabase(db: RegisteredDatabase): Promise<DatabaseC
 
 const CONCURRENCY = 4;
 
-/** Collects every registered database; one failure never stops the others (docs §5.4). */
+/** Collects every registered database; one failure never stops the others. */
 export async function collectAll(): Promise<DatabaseCollectionResult[]> {
   const registered = await database.db.select().from(databases);
   const results: DatabaseCollectionResult[] = [];

@@ -2,11 +2,11 @@ import { cx } from "@/shared/lib/cx.js";
 import { Icon } from "@/shared/views/components/Icon.js";
 
 export interface CodeBlockProps {
-  /** Server-rendered content. Callers must redact secrets as •••• before passing (§5.4). */
+  /** Server-rendered content. Callers must redact secrets as •••• before passing. */
   code?: string;
   /** Alpine expression supplying the content instead (e.g. JSON fetched on refresh). */
   alpineText?: string;
-  /** 13px default; 12px for error-page details (§5.5). */
+  /** 13px default; 12px for error-page details. */
   size?: "sm" | "xs";
   /** Scroll container height limit, e.g. "max-h-96". */
   maxHeightClass?: string;

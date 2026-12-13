@@ -11,7 +11,7 @@ type ErrorTone = "brand" | "warning" | "danger";
 
 export type ErrorCode = 400 | 401 | 403 | 404 | 429 | 500 | 503;
 
-/** How "retry"-style actions behave: reload is only safe for GET (never resubmit, §5.5). */
+/** How "retry"-style actions behave: reload is only safe for GET (never resubmit). */
 export type RetryMode = "reload" | "back";
 
 interface ErrorContent {

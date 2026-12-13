@@ -6,7 +6,7 @@ export interface EmptyStateProps {
   icon: IconName;
   title: string;
   description?: Child;
-  /** Exactly one primary CTA, or a ghost link if optional (§4.10). Omit for none. */
+  /** Exactly one primary CTA, or a ghost link if optional. Omit for none. */
   action?: Child;
   class?: string;
 }

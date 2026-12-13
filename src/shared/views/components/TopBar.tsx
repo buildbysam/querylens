@@ -49,7 +49,7 @@ export interface TopBarProps {
   /** Current page title (500 / 14px). */
   title: string;
   user: CurrentUser;
-  /** Optional database pill — only present on /app/snapshots (§3.1). */
+  /** Optional database pill — only present on /app/snapshots. */
   pill?: Child;
 }
 
