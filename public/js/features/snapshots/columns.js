@@ -34,9 +34,9 @@ export function deriveColumns(rows) {
   return Object.keys(rows[0]).map((key) => ({ key, label: titleCase(key), kind: columnKind(key, rows) }));
 }
 
-/** Cell text: "—" for NULL, JSON for arrays / objects. */
+/** Cell text: "-" for NULL, JSON for arrays / objects. */
 export function displayValue(value) {
-  if (value === null || value === undefined) return "—";
+  if (value === null || value === undefined) return "-";
   if (typeof value === "object") return JSON.stringify(value);
   return String(value);
 }

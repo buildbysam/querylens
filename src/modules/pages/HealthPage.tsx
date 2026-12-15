@@ -167,7 +167,7 @@ function MetadataCard({ s, samples, now }: { s: MetadataHealth; samples: HealthS
 function CollectorCard({ s, samples, now }: { s: CollectorHealth; samples: HealthSample[]; now: Date }) {
   const cron = cronFor(s.intervalSeconds);
   const nextIn = secondsUntil(s.nextRunAt, now);
-  const lastTick = s.lastTickAt ? formatRelative(s.lastTickAt, now) : "—";
+  const lastTick = s.lastTickAt ? formatRelative(s.lastTickAt, now) : "-";
 
   return (
     <ServiceCard
@@ -216,8 +216,8 @@ function CollectorCard({ s, samples, now }: { s: CollectorHealth; samples: Healt
               Every <Mono>{s.intervalSeconds}s</Mono>
             </>
           )}
-          {" · "}average tick <Mono>{s.averageTickMs !== null ? `${s.averageTickMs}ms` : "—"}</Mono>
-          {" · "}next tick in <Mono>{nextIn !== null ? `${nextIn}s` : "—"}</Mono>
+          {" · "}average tick <Mono>{s.averageTickMs !== null ? `${s.averageTickMs}ms` : "-"}</Mono>
+          {" · "}next tick in <Mono>{nextIn !== null ? `${nextIn}s` : "-"}</Mono>
         </>
       }
     />
@@ -268,7 +268,7 @@ function SchedulerCard({
       }
       meta={
         <>
-          Next run in <Mono>{nextIn !== null ? `${nextIn}s` : "—"}</Mono> · process uptime{" "}
+          Next run in <Mono>{nextIn !== null ? `${nextIn}s` : "-"}</Mono> · process uptime{" "}
           <Mono>{formatHoursMinutes(processUptime)}</Mono>
         </>
       }
@@ -313,7 +313,7 @@ function EventsCard({ events }: { events: InternalEvent[] }) {
                 <StatusBadge variant={severityVariant[e.severity]} label={e.severity} />
               </Td>
               <Td density="compact" class="max-w-xs truncate font-mono text-xs" title={e.detail ?? ""}>
-                {e.detail ?? "—"}
+                {e.detail ?? "-"}
               </Td>
             </Tr>
           ))

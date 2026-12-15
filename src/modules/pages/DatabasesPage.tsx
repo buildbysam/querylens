@@ -54,9 +54,9 @@ function DatabaseCard({ db, now }: { db: DatabaseSummary; now: Date }) {
 
       <MetricRow
         metrics={[
-          { label: "Uptime", value: db.uptimeSeconds !== null ? formatDuration(db.uptimeSeconds) : "—" },
-          { label: "Last collected", value: db.lastCollectedAt ? formatRelative(db.lastCollectedAt, now) : "—" },
-          { label: "Views available", value: db.viewsAvailable ?? "—" },
+          { label: "Uptime", value: db.uptimeSeconds !== null ? formatDuration(db.uptimeSeconds) : "-" },
+          { label: "Last collected", value: db.lastCollectedAt ? formatRelative(db.lastCollectedAt, now) : "-" },
+          { label: "Views available", value: db.viewsAvailable ?? "-" },
         ]}
       />
 
