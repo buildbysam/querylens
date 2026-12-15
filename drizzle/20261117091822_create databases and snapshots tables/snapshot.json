@@ -3,77 +3,34 @@
   "version": "9",
   "dialect": "postgres",
   "id": "d2cf07f3-50fe-4664-b745-6acebd3820dd",
-  "prevIds": [
-    "5efa63a4-69c1-4b3b-bbd8-aeefafdc15f4"
-  ],
+  "prevIds": ["5efa63a4-69c1-4b3b-bbd8-aeefafdc15f4"],
   "footprints": [
     {
       "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "databases"
-      ],
-      "writes": [
-        "s|tbl|public.databases",
-        "n|tbl|public.databases",
-        "e|tbl|public.databases",
-        "n|rel|public.databases",
-        "n|type|public.databases",
-        "n|rel|public.databases_pkey"
-      ],
-      "reads": [
-        "n|sch|public"
-      ]
+      "statementTarget": ["table", "public", "databases"],
+      "writes": ["s|tbl|public.databases", "n|tbl|public.databases", "e|tbl|public.databases", "n|rel|public.databases", "n|type|public.databases", "n|rel|public.databases_pkey"],
+      "reads": ["n|sch|public"]
     },
     {
       "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "snapshots"
-      ],
-      "writes": [
-        "s|tbl|public.snapshots",
-        "n|tbl|public.snapshots",
-        "e|tbl|public.snapshots",
-        "n|rel|public.snapshots",
-        "n|type|public.snapshots",
-        "n|rel|public.snapshots_pkey"
-      ],
-      "reads": [
-        "n|sch|public"
-      ]
+      "statementTarget": ["table", "public", "snapshots"],
+      "writes": ["s|tbl|public.snapshots", "n|tbl|public.snapshots", "e|tbl|public.snapshots", "n|rel|public.snapshots", "n|type|public.snapshots", "n|rel|public.snapshots_pkey"],
+      "reads": ["n|sch|public"]
     },
     {
       "statementType": "create_index",
-      "statementTarget": [
-        "index",
-        "public",
-        "snapshots",
-        "snapshots_database_view_captured_idx"
-      ],
+      "statementTarget": ["index", "public", "snapshots", "snapshots_database_view_captured_idx"],
       "writes": [
         "s|idx|public.snapshots_database_view_captured_idx",
         "n|idx|public.snapshots_database_view_captured_idx",
         "e|idx|public.snapshots_database_view_captured_idx",
         "n|rel|public.snapshots_database_view_captured_idx"
       ],
-      "reads": [
-        "n|tbl|public.snapshots",
-        "n|sch|public",
-        "n|col|public.snapshots.database_id",
-        "n|col|public.snapshots.view_name",
-        "n|col|public.snapshots.captured_at"
-      ]
+      "reads": ["n|tbl|public.snapshots", "n|sch|public", "n|col|public.snapshots.database_id", "n|col|public.snapshots.view_name", "n|col|public.snapshots.captured_at"]
     },
     {
       "statementType": "create_fk",
-      "statementTarget": [
-        "table",
-        "public",
-        "snapshots"
-      ],
+      "statementTarget": ["table", "public", "snapshots"],
       "writes": [
         "s|fk|public.snapshots.snapshots_database_id_databases_id_fkey",
         "n|fk|public.snapshots.snapshots_database_id_databases_id_fkey",
@@ -379,14 +336,10 @@
         "table": "snapshots",
         "name": "snapshots_database_id_databases_id_fkey",
         "nameExplicit": false,
-        "columns": [
-          "database_id"
-        ],
+        "columns": ["database_id"],
         "schemaTo": "public",
         "tableTo": "databases",
-        "columnsTo": [
-          "id"
-        ],
+        "columnsTo": ["id"],
         "onUpdate": "NO ACTION",
         "onDelete": "CASCADE",
         "entityType": "fks"
@@ -398,9 +351,7 @@
         "schema": "public",
         "table": "databases",
         "name": "databases_pkey",
-        "columns": [
-          "id"
-        ],
+        "columns": ["id"],
         "nameExplicit": false,
         "entityType": "pks"
       }
@@ -411,9 +362,7 @@
         "schema": "public",
         "table": "snapshots",
         "name": "snapshots_pkey",
-        "columns": [
-          "id"
-        ],
+        "columns": ["id"],
         "nameExplicit": false,
         "entityType": "pks"
       }
