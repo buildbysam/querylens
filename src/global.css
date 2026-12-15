@@ -2,51 +2,65 @@
 @source "./";
 @source "../public/js";
 
+
 @theme static {
   --color-*: initial;
 
-  /* brand  */
-  --color-brand-100: #ccfbf1; /* primary light */
-  --color-brand-400: #2dd4bf; /* accent · links · selected nav text */
-  --color-brand-600: #0d9488; /* primary · primary button · focus border */
-  --color-brand-700: #0f766e; /* primary hover */
-  --color-brand-900: #134e4a; /* selected navigation background */
+  /* Abyssal Blue. The values below are the palette's source of truth; tokens the palette doesn't
+     name are derived from them so there is still only one set of hex values. */
+
+  /* brand */
+  --color-brand-100: #c1eaf4; /* light accent text on brand-900 */
+  --color-brand-400: #55b8d5; /* links · selected nav text · focus ring */
+  --color-brand-500: #369dbd; /* bright accent */
+  --color-brand-600: #287f9f; /* primary · primary button (white text 4.5:1) */
+  /* primary hover: brand-600 darkened, so white text stays readable (5.9:1) */
+  --color-brand-700: color-mix(in srgb, var(--color-brand-600) 85%, black);
+  --color-brand-900: #17445b; /* selected navigation background */
 
   /* backgrounds */
-  --color-app: #0b1120;
-  --color-sidebar: #0f172a;
-  --color-surface: #111827;
-  --color-elevated: #1e293b;
-  --color-table-header: #1e293b;
-  --color-hover: #1e293b;
-  --color-input: #0f172a;
+  --color-app: #080d18;
+  --color-sidebar: #101a2a;
+  --color-surface: #19283b;
+  --color-elevated: #22334a;
+  --color-table-header: var(--color-elevated);
+  --color-hover: var(--color-elevated);
+  --color-input: var(--color-sidebar);
 
   /* text */
-  --color-text-primary: #f1f5f9;
-  --color-text-secondary: #94a3b8;
-  --color-text-muted: #64748b;
+  --color-text-primary: #eaf1f8;
+  --color-text-secondary: #9aadc2;
+  --color-text-muted: #687d94;
   --color-text-inverse: #ffffff;
 
   /* borders */
-  --color-border: #334155;
-  --color-border-subtle: #1e293b;
-  --color-border-focus: #0d9488;
-  /* hover affordance on inputs / secondary buttons (reuses the muted slate) */
-  --color-border-hover: #64748b;
+  --color-border: #2b4058;
+  --color-border-subtle: #1d2c40;
+  --color-border-focus: var(--color-brand-400);
+  /* hover affordance on inputs / secondary buttons */
+  --color-border-hover: var(--color-text-muted);
 
-  /* semantic status */
-  --color-success: #22c55e;
-  --color-success-bg: #14532d;
-  --color-warning: #f59e0b;
-  --color-warning-bg: #78350f;
-  --color-danger: #ef4444;
-  --color-danger-bg: #7f1d1d;
-  --color-info: #3b82f6;
-  --color-info-bg: #1e3a8a;
-  --color-inactive: #64748b;
+  /* semantic status; the -bg tints are 25% of the status colour over the app background */
+  --color-success: #34d399;
+  --color-success-bg: color-mix(in srgb, var(--color-success) 25%, var(--color-app));
+  --color-warning: #fbbf24;
+  --color-warning-bg: color-mix(in srgb, var(--color-warning) 25%, var(--color-app));
+  --color-danger: #f87171;
+  --color-danger-bg: color-mix(in srgb, var(--color-danger) 25%, var(--color-app));
+  --color-info: #60a5fa;
+  --color-info-bg: color-mix(in srgb, var(--color-info) 25%, var(--color-app));
+  --color-inactive: var(--color-text-muted);
+
+  /* chart series, in order */
+  --color-chart-1: #55b8d5;
+  --color-chart-2: #60a5fa;
+  --color-chart-3: #a78bfa;
+  --color-chart-4: #34d399;
+  --color-chart-5: #fbbf24;
+  --color-chart-6: #f472b6;
 
   /* typography */
-  /* JetBrains Mono is the only typeface; both tokens point at it so `font-mono` keeps working */
+  /* JetBrains Mono is the only typeface */
   --font-sans: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --font-mono: var(--font-sans);
 
@@ -127,7 +141,7 @@
     @apply bg-app text-base;
   }
 
-  /* visible focus on every interactive element, in the brand teal */
+  /* visible focus on every interactive element, in the brand blue */
   :focus-visible {
     outline: 2px solid var(--color-border-focus);
     outline-offset: 2px;
