@@ -123,7 +123,7 @@ function RegisterModal({ openOnLoad }: { openOnLoad: boolean }) {
       <form id={FORM_ID} class="flex flex-col gap-4" novalidate x-bind="formEvents" x-on:input="onEdit()">
         <Input
           name="name"
-          label="Name"
+          label="Display name"
           placeholder="orders-production"
           required
           alpineError="errors.name"

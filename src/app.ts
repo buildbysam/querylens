@@ -58,7 +58,11 @@ export function createApp() {
     })
   );
   app.use(loggerMiddleware);
-  app.use(secureHeaders());
+  app.use(
+    secureHeaders({
+      referrerPolicy: "same-origin",
+    })
+  );
 
   // jsx renderer (pages only; /api returns JSON)
   app.use("*", async (c, next) => {
