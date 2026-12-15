@@ -44,7 +44,7 @@ export function TimelineStrip({
     (acc, s) => ({ ...acc, [s.status]: acc[s.status] + 1 }),
     { success: 0, warning: 0, danger: 0, none: 0 }
   );
-  const summary = `${label}: last ${recent.length} checks — ${counts.success} healthy, ${counts.warning} degraded, ${counts.danger} critical`;
+  const summary = `${label}, last ${recent.length} checks: ${counts.success} healthy, ${counts.warning} degraded, ${counts.danger} critical`;
 
   return (
     <div role="img" aria-label={summary} class={cx("flex h-5 items-end gap-1", className)}>

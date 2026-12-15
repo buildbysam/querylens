@@ -27,7 +27,7 @@ export const ERROR_CONTENT: Record<ErrorCode, ErrorContent> = {
     label: "Bad request",
     title: "That request didn't look right.",
     description:
-      "Something in the request was missing or malformed. Go back and try again — if it keeps happening, share the request ID below.",
+      "Something in the request was missing or malformed. Go back and try again. If it keeps happening, share the request ID below.",
   },
   401: {
     tone: "brand",
@@ -51,7 +51,7 @@ export const ERROR_CONTENT: Record<ErrorCode, ErrorContent> = {
   429: {
     tone: "warning",
     label: "Too many requests",
-    title: "Too many requests — slow down.",
+    title: "Too many requests. Slow down a little.",
     description: "You've reached the request limit for now. Wait until the timer runs out, then try again.",
   },
   500: {

@@ -147,7 +147,7 @@ function MetadataCard({ s, samples, now }: { s: MetadataHealth; samples: HealthS
               </Button>
             }
           >
-            {s.error ?? "Connection failed"} — see logs
+            {s.error ?? "Connection failed"}. See the logs for details.
           </InlineMessage>
         )
       }
@@ -260,10 +260,10 @@ function SchedulerCard({
               </Button>
             }
           >
-            Scheduler is paused — no data is being collected
+            Scheduler is paused, so no data is being collected
           </InlineMessage>
         ) : drifting ? (
-          <InlineMessage tone="warning">Scheduler drift high — collector may be blocking</InlineMessage>
+          <InlineMessage tone="warning">Scheduler drift is high. The collector may be blocking.</InlineMessage>
         ) : undefined
       }
       meta={
@@ -474,7 +474,7 @@ export function HealthPage({ user, systemStatus, report, history, events, now }:
           <div class="max-w-2xl">
             <h1 class="tracking-heading text-text-primary text-xl font-semibold">Platform Health</h1>
             <p class="text-text-muted mt-1 text-sm">
-              Internal status of QueryLens services — metadata database, collector, and scheduler.
+              Internal status of QueryLens services: metadata database, collector and scheduler.
             </p>
           </div>
           <div class="flex flex-col items-end gap-2">

@@ -76,7 +76,7 @@ function PageHeader({ children }: { children?: Child }) {
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
         <h1 class="tracking-heading text-text-primary text-xl font-semibold">Snapshots</h1>
-        <p class="text-text-muted mt-1 text-sm">Collected statistics — read-only</p>
+        <p class="text-text-muted mt-1 text-sm">Read-only collected statistics</p>
       </div>
       {children}
     </div>
@@ -177,7 +177,7 @@ export function SnapshotsPage(props: SnapshotsPageProps) {
               <template x-if="rows.length > 0">
                 <div class="max-h-160 overflow-auto">
                   <table class="w-full border-collapse">
-                    <caption class="sr-only" x-text="view + ' — latest snapshot'" />
+                    <caption class="sr-only" x-text="view + ': latest snapshot'" />
                     <thead>
                       <tr>
                         <template x-for="col in columns" x-bind:key="col.key">

@@ -180,7 +180,7 @@ function RegisterModal({ openOnLoad }: { openOnLoad: boolean }) {
           <span x-show="test.state === 'ok'" x-cloak class="text-success">
             ✓ Connected
           </span>
-          <span x-show="test.state === 'fail'" x-cloak class="text-danger" x-text="'✗ Failed — ' + test.reason" />
+          <span x-show="test.state === 'fail'" x-cloak class="text-danger" x-text="'✗ Failed: ' + test.reason" />
           <span x-show="message" x-cloak class="text-danger" x-text="message" />
         </p>
       </form>
