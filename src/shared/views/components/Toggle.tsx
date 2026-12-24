@@ -34,7 +34,7 @@ export function Toggle({ name, label, checked, disabled, hideLabel, class: class
           aria-hidden="true"
         />
         <span
-          class="border-border bg-text-inverse ease-standard absolute top-0.5 left-0.5 size-3.5 rounded-full border transition-transform duration-150 peer-checked:translate-x-3.5"
+          class="border-border bg-text-primary ease-standard absolute top-0.5 left-0.5 size-3.5 rounded-full border transition-transform duration-150 peer-checked:translate-x-3.5"
           aria-hidden="true"
         />
       </span>
