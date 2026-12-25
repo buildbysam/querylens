@@ -1,3 +1,4 @@
+import { pruneIfDue } from "@/modules/collector/retention.js";
 import { getDatabaseStatus, recordDatabaseStatus, type DatabaseCollectionStatus } from "@/modules/collector/state.js";
 import { COLLECTED_VIEWS } from "@/modules/collector/views.js";
 import { database } from "@/shared/db/client.js";
@@ -137,5 +138,6 @@ export async function collectAll(): Promise<DatabaseCollectionResult[]> {
   }
 
   await Promise.all(Array.from({ length: Math.min(CONCURRENCY, registered.length) }, worker));
+  await pruneIfDue();
   return results;
 }

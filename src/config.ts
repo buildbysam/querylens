@@ -82,6 +82,13 @@ export const EnvironmentVariablesSchema = z.object({
     .min(10, { message: "COLLECTION_INTERVAL_SECONDS must be >= 10" })
     .max(3600, { message: "COLLECTION_INTERVAL_SECONDS must be <= 3600" })
     .default(60),
+  // 0 keeps snapshots forever; any other value deletes snapshots older than that many days
+  SNAPSHOT_RETENTION_DAYS: z.coerce
+    .number()
+    .int({ message: "SNAPSHOT_RETENTION_DAYS must be an integer" })
+    .min(0, { message: "SNAPSHOT_RETENTION_DAYS must be >= 0" })
+    .max(3650, { message: "SNAPSHOT_RETENTION_DAYS must be <= 3650" })
+    .default(0),
   LOG_LEVEL: z
     .enum(LogLevel, {
       message: `LOG_LEVEL must be one of: ${Object.values(LogLevel).join(", ")}`,
