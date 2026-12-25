@@ -23,9 +23,10 @@
 - **Collects statistics** from PostgreSQL system views (`pg_stat_database`,
   `pg_stat_activity`, tables, indexes and `pg_stat_statements`) on a fixed
   schedule, over read-only sessions.
-- **Stores every collection unchanged** as an immutable snapshot.
-- **Shows the data as plain tables** that refresh in place, plus a health page
-  for QueryLens itself.
+- **Stores every collection unchanged** as an immutable snapshot, limited to the
+  registered database, with optional retention (`SNAPSHOT_RETENTION_DAYS`).
+- **Shows a dashboard** for each database: headline figures, charts and short
+  tables in plain language, plus a health page for QueryLens itself.
 
 ## Quick start
 

@@ -1,4 +1,6 @@
 @import "tailwindcss" source(none);
+/* uPlot's base chart styles; colours are set from the tokens in public/js/features/dashboard/charts.js */
+@import "uplot/dist/uPlot.min.css";
 @source "./";
 @source "../public/js";
 

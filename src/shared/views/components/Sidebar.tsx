@@ -3,12 +3,12 @@ import { Icon, type IconName } from "@/shared/views/components/Icon.js";
 import type { StatusVariant } from "@/shared/views/components/StatusBadge.js";
 import { StatusDot } from "@/shared/views/components/StatusDot.js";
 
-export type NavKey = "databases" | "snapshots" | "health";
+export type NavKey = "databases" | "dashboard" | "health";
 
 /** The only in-scope sections: Overview · Observe · System. */
 const sections: { label: string; items: { key: NavKey; label: string; href: string; icon: IconName }[] }[] = [
   { label: "Overview", items: [{ key: "databases", label: "Databases", href: "/app/databases", icon: "database" }] },
-  { label: "Observe", items: [{ key: "snapshots", label: "Snapshots", href: "/app/snapshots", icon: "camera" }] },
+  { label: "Observe", items: [{ key: "dashboard", label: "Dashboard", href: "/app/snapshots", icon: "activity" }] },
   { label: "System", items: [{ key: "health", label: "Health", href: "/health", icon: "heart-pulse" }] },
 ];
 

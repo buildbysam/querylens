@@ -1,5 +1,5 @@
-// Entry for /app/snapshots.
-import { snapshotViewer } from "../features/snapshots/snapshot-viewer.js";
+// Entry for /app/snapshots (the dashboard).
+import { dashboard } from "../features/dashboard/dashboard.js";
 import Alpine from "../vendor/alpine.js";
 
-Alpine.data("snapshotViewer", snapshotViewer);
+Alpine.data("dashboard", dashboard);

@@ -11,7 +11,8 @@ import { jsxMiddleware, staticMiddleware } from "@/shared/middleware/frontend.js
 import { loggerMiddleware } from "@/shared/middleware/logger.js";
 import { rateLimitMiddleware } from "@/shared/middleware/rate-limit.js";
 import { requestIdMiddleware } from "@/shared/middleware/request-id.js";
-import { FAVICON, STATIC_DIRS } from "@/shared/views/assets.js";
+import { FAVICON, STATIC_DIRS, UPLOT_MODULE_PATH, UPLOT_SCRIPT } from "@/shared/views/assets.js";
+import { serveStatic } from "@hono/node-server/serve-static";
 import type { AppEnv } from "@/types.js";
 import { Hono } from "hono";
 import { getCookie } from "hono/cookie";
@@ -39,6 +40,9 @@ export function createApp() {
 
   // liveness/readiness probes: before CSRF, rate limiting, access logging and auth
   app.route("/", probes);
+
+  // uPlot is an npm dependency, served from node_modules so dev and production use the same file
+  app.get(UPLOT_SCRIPT, serveStatic({ path: UPLOT_MODULE_PATH }));
 
   // static assets (css, js, images, favicon)
   for (const dir of STATIC_DIRS) {

@@ -1,5 +1,6 @@
 import type { IApiResponse } from "@/config.js";
 import { VIEW_NAMES } from "@/modules/collector/views.js";
+import { dashboardSection, RANGES, SECTIONS, type Range } from "@/modules/dashboard/service.js";
 import { databaseExists, latestSnapshots, listViews, recentSnapshots } from "@/modules/snapshots/service.js";
 import type { AppEnv } from "@/types.js";
 import { Hono, type Context } from "hono";
@@ -68,5 +69,22 @@ snapshotsApi.get("/snapshots/latest", async (c) => {
     viewName = view.data;
   }
   const data = await latestSnapshots(db.id, viewName);
+  return c.json<IApiResponse<typeof data>>({ success: true, statusCode: 200, message: "OK", data });
+});
+
+const sectionParam = z.enum(SECTIONS, { message: `section must be one of: ${SECTIONS.join(", ")}` });
+const RANGE_KEYS = Object.keys(RANGES) as [Range, ...Range[]];
+const rangeParam = z.enum(RANGE_KEYS, { message: `range must be one of: ${RANGE_KEYS.join(", ")}` });
+
+/** GET /api/dashboard?database=<id>&section=<name>[&range=1h|6h|24h]: figures, charts and table for one section. */
+snapshotsApi.get("/dashboard", async (c) => {
+  const db = await resolveDatabase(c, c.req.query("database"));
+  if (db.error) return db.error;
+  const section = sectionParam.safeParse(c.req.query("section"));
+  if (!section.success) return fail(c, 400, section.error.issues[0]!.message);
+  const range = rangeParam.safeParse(c.req.query("range") ?? "1h");
+  if (!range.success) return fail(c, 400, range.error.issues[0]!.message);
+
+  const data = await dashboardSection(db.id, section.data, range.data);
   return c.json<IApiResponse<typeof data>>({ success: true, statusCode: 200, message: "OK", data });
 });

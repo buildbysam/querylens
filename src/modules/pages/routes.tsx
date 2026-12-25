@@ -1,10 +1,17 @@
 import { collectionIntervalSeconds } from "@/modules/collector/scheduler.js";
-import { VIEW_NAMES } from "@/modules/collector/views.js";
+import {
+  DASHBOARD_SECTIONS,
+  dashboardSection,
+  RANGES,
+  sectionForView,
+  SECTIONS,
+  type Range,
+  type Section,
+} from "@/modules/dashboard/service.js";
 import { listDatabases } from "@/modules/databases/service.js";
 import { DatabasesPage } from "@/modules/pages/DatabasesPage.js";
-import { SnapshotsPage } from "@/modules/pages/SnapshotsPage.js";
+import { DashboardPage } from "@/modules/pages/DashboardPage.js";
 import { shellProps } from "@/modules/pages/shell.js";
-import { latestSnapshots, listViews } from "@/modules/snapshots/service.js";
 import type { AppEnv } from "@/types.js";
 import { Hono } from "hono";
 
@@ -23,36 +30,24 @@ pages.get("/app/databases", async (c) => {
 pages.get("/app/snapshots", async (c) => {
   const [databases, shell] = await Promise.all([listDatabases(), shellProps(c)]);
   const selected = databases.find((d) => d.id === c.req.query("database")) ?? databases[0];
+  const requested = c.req.query("section");
+  // ?view=<pg view> links from before the dashboard still open the matching section
+  const section: Section = SECTIONS.includes(requested ?? "")
+    ? requested!
+    : (sectionForView(c.req.query("view")) ?? SECTIONS[0]);
+  const rawRange = c.req.query("range") ?? "";
+  const range: Range = Object.hasOwn(RANGES, rawRange) ? (rawRange as Range) : "1h";
 
-  if (!selected) {
-    return c.render(
-      <SnapshotsPage
-        {...shell}
-        databases={[]}
-        views={[]}
-        activeView=""
-        snapshot={null}
-        hasAnySnapshots={false}
-        intervalSeconds={collectionIntervalSeconds}
-      />
-    );
-  }
-
-  const views = await listViews(selected.id);
-  const requested = c.req.query("view");
-  const activeView =
-    requested && VIEW_NAMES.includes(requested) ? requested : (views.find((v) => v.available)?.name ?? VIEW_NAMES[0]!);
-  const [snapshot] = await latestSnapshots(selected.id, activeView);
-
+  const data = selected ? await dashboardSection(selected.id, section, range) : null;
   return c.render(
-    <SnapshotsPage
+    <DashboardPage
       {...shell}
       databases={databases}
       selected={selected}
-      views={views}
-      activeView={activeView}
-      snapshot={snapshot ?? null}
-      hasAnySnapshots={views.some((v) => v.available)}
+      sections={DASHBOARD_SECTIONS}
+      section={section}
+      range={range}
+      data={data}
       intervalSeconds={collectionIntervalSeconds}
     />
   );

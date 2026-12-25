@@ -34,12 +34,16 @@ export const APP_SCRIPT = "/js/app.js";
 export const PAGE_SCRIPTS = {
   login: "/js/pages/login.js",
   databases: "/js/pages/databases.js",
-  snapshots: "/js/pages/snapshots.js",
+  dashboard: "/js/pages/dashboard.js",
   health: "/js/pages/health.js",
   error: "/js/pages/error.js",
 } as const;
 
 export type PageScript = (typeof PAGE_SCRIPTS)[keyof typeof PAGE_SCRIPTS];
+
+/** uPlot (charts), an npm dependency; the path below is mapped to the file in node_modules. */
+export const UPLOT_SCRIPT = "/js/vendor/uplot.js";
+export const UPLOT_MODULE_PATH = "./node_modules/uplot/dist/uPlot.esm.js";
 
 /** modules fetched by every page, preloaded so import graph doesn't load serially. */
 export const PRELOAD_MODULES = ["/js/vendor/alpine.js", "/js/lib/dom.js", "/js/lib/http.js"] as const;

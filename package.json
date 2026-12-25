@@ -20,6 +20,7 @@
     "hono-rate-limiter": "^0.5.4",
     "jose": "^6.2.15",
     "pg": "^8.23.1",
+    "uplot": "^1.6.32",
     "winston": "^3.19.0",
     "winston-daily-rotate-file": "^5.0.0",
     "zod": "^4.6.7"
