@@ -30,7 +30,7 @@ export function Card(props: CardProps) {
   return (
     <Tag
       class={cx(
-        "border-border-subtle bg-surface rounded-xl border",
+        "border-border-subtle bg-card rounded-xl border",
         padded && "p-6",
         accent && accents[accent],
         className

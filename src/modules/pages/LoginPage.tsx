@@ -22,7 +22,7 @@ const ERROR_ID = "login-error";
 export function LoginPage({ error, email, next }: LoginPageProps) {
   return (
     <AuthLayout title="Sign in" script={PAGE_SCRIPTS.login}>
-      <div class="border-border-subtle bg-surface w-full max-w-100 rounded-xl border p-8">
+      <div class="border-border-subtle bg-card w-full max-w-100 rounded-xl border p-8">
         <div class="flex justify-center">
           <Logo size="lg" />
         </div>

@@ -26,6 +26,8 @@
   --color-table-header: var(--color-elevated);
   --color-hover: var(--color-elevated);
   --color-input: var(--color-sidebar);
+  /* cards: the surface at reduced opacity, so they sit lighter on the app background */
+  --color-card: color-mix(in srgb, var(--color-surface) 60%, transparent);
 
   /* text: silver */
   --color-text-primary: #f2f2f2;

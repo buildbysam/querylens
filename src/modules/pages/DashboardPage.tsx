@@ -43,7 +43,7 @@ const RANGE_SEGMENTS = [
   { value: "24h", label: "24 hours" },
 ];
 
-const card = "border-border-subtle bg-surface rounded-xl border";
+const card = "border-border-subtle bg-card rounded-xl border";
 const cardHeader =
   "border-border-subtle flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b px-5 py-3";
 const cardTitle = "text-text-primary text-sm font-semibold";
@@ -436,7 +436,7 @@ export function DashboardPage(props: DashboardPageProps) {
           x-show="failed"
           x-cloak
           role="alert"
-          class="border-border-subtle border-l-danger bg-surface flex items-center justify-between gap-4 rounded-xl border border-l-2 px-6 py-4"
+          class="border-border-subtle border-l-danger bg-card flex items-center justify-between gap-4 rounded-xl border border-l-2 px-6 py-4"
         >
           <p class="text-text-primary text-sm">Couldn't load the dashboard.</p>
           <Button variant="ghost" size="sm" icon="refresh-cw" x-on:click="refresh()">

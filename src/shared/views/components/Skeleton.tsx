@@ -31,7 +31,7 @@ export function SkeletonRows({
 /** Card-shaped skeleton for grids (database cards). */
 export function SkeletonCard() {
   return (
-    <div class="border-border-subtle bg-surface flex flex-col gap-4 rounded-xl border p-6" aria-hidden="true">
+    <div class="border-border-subtle bg-card flex flex-col gap-4 rounded-xl border p-6" aria-hidden="true">
       <Skeleton class="h-4 w-1/2" />
       <Skeleton class="h-3 w-3/4" />
       <Skeleton class="h-8 w-full" />

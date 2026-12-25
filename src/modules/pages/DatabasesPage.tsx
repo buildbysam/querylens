@@ -37,7 +37,7 @@ function DatabaseCard({ db, now }: { db: DatabaseSummary; now: Date }) {
   const endpoint = `postgres://${db.host}:${db.port}`;
 
   return (
-    <article class="border-border-subtle bg-surface ease-standard hover:border-brand-700 relative flex cursor-pointer flex-col gap-4 rounded-xl border p-6 transition-colors duration-150">
+    <article class="border-border-subtle bg-card ease-standard hover:border-brand-700 relative flex cursor-pointer flex-col gap-4 rounded-xl border p-6 transition-colors duration-150">
       <div class="flex items-start justify-between gap-4">
         <h2 class="text-md text-text-primary min-w-0 truncate font-semibold">
           {/* stretched link: the whole card navigates to the snapshots view */}
@@ -212,7 +212,7 @@ export function DatabasesPage({ user, systemStatus, databases, now, openRegister
 
       <section id="databases-region" aria-label="Registered databases">
         {count === 0 ? (
-          <div class="border-border-subtle bg-surface rounded-xl border">
+          <div class="border-border-subtle bg-card rounded-xl border">
             <EmptyState
               icon="database"
               title="No databases registered yet"
