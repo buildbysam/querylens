@@ -7,9 +7,6 @@
 @theme static {
   --color-*: initial;
 
-  /* Minimalist Elegance. Every value below is a shade from that palette (jet black, silver,
-     coral glow, blue slate); the status tints are the only derived colours. */
-
   /* brand: coral glow */
   --color-brand-100: #f9cdba; /* light accent text on brand-900 */
   --color-brand-400: #ef8354; /* links · selected nav text · focus ring */
@@ -43,8 +40,6 @@
   /* hover affordance on inputs / secondary buttons */
   --color-border-hover: #687a99;
 
-  /* semantic status; the -bg tints are 25% of the status colour over the app background.
-     The palette has no green, amber or red, so those keep their own values. */
   --color-success: #34d399;
   --color-success-bg: color-mix(in srgb, var(--color-success) 25%, var(--color-app));
   --color-warning: #fbbf24;
