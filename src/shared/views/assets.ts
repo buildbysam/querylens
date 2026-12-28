@@ -41,9 +41,15 @@ export const PAGE_SCRIPTS = {
 
 export type PageScript = (typeof PAGE_SCRIPTS)[keyof typeof PAGE_SCRIPTS];
 
-/** uPlot (charts), an npm dependency; the path below is mapped to the file in node_modules. */
-export const UPLOT_SCRIPT = "/js/vendor/uplot.js";
-export const UPLOT_MODULE_PATH = "./node_modules/uplot/dist/uPlot.esm.js";
+/**
+ * Third-party browser modules, installed with pnpm and served straight from node_modules, so the
+ * lockfile pins their versions and pages never load code from another origin.
+ * URL path -> file, relative to the working directory.
+ */
+export const VENDOR_MODULES = {
+  "/js/vendor/alpine.js": "./node_modules/alpinejs/dist/module.esm.js",
+  "/js/vendor/uplot.js": "./node_modules/uplot/dist/uPlot.esm.js",
+} as const;
 
 /** modules fetched by every page, preloaded so import graph doesn't load serially. */
 export const PRELOAD_MODULES = ["/js/vendor/alpine.js", "/js/lib/dom.js", "/js/lib/http.js"] as const;
